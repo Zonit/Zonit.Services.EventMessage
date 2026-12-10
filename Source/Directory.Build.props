@@ -6,12 +6,13 @@
   <!-- Common NuGet Package Metadata for all Zonit.Messaging packages -->
   <PropertyGroup>
     <!--
-      Stable release will be 10.0.0 (drop VersionSuffix). Kept as VersionPrefix + VersionSuffix
-      so MSBuild derives a numeric AssemblyVersion/FileVersion and the netstandard2.0 source
-      generators do not trip CS7034 on the prerelease suffix.
+      11.x line: net11.0 only (the 10.x line stays on net10.0). Stable release will be 11.0.0
+      (drop VersionSuffix). Kept as VersionPrefix + VersionSuffix so MSBuild derives a numeric
+      AssemblyVersion/FileVersion (11.0.0.0) and the netstandard2.0 source generators do not
+      trip CS7034 on the prerelease suffix.
     -->
-    <VersionPrefix>10.0.0</VersionPrefix>
-    <VersionSuffix>preview.2</VersionSuffix>
+    <VersionPrefix>11.0.0</VersionPrefix>
+    <VersionSuffix>preview.1</VersionSuffix>
 
     <Authors>Zonit</Authors>
     <Company>Zonit</Company>
@@ -42,10 +43,13 @@
     <IsAotCompatible Condition="'$(IsRoslynComponent)' != 'true'">true</IsAotCompatible>
   </PropertyGroup>
 
-  <!-- Language settings - only for non-SourceGenerator projects -->
+  <!--
+    Language settings - only for non-SourceGenerator projects.
+    No LangVersion: net11.0 defaults to C# 15. The netstandard2.0 generators pin their own
+    LangVersion in their csproj (their default would be C# 7.3).
+  -->
   <PropertyGroup Condition="'$(IsRoslynComponent)' != 'true'">
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <LangVersion>latest</LangVersion>
   </PropertyGroup>
 </Project>

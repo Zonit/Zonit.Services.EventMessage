@@ -4,7 +4,7 @@
 
 **Lightweight in-process messaging for .NET: Commands (CQRS), Events (pub/sub), Tasks (background jobs) and Schedules (recurring jobs).**
 
-[![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-11.0-512BD4)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 </div>
@@ -167,7 +167,8 @@ delivery, durability or ordering.
 
 ## Requirements and license
 
-Requires **.NET 10**. Released under the **MIT License**.
+Requires **.NET 11** (`net11.0`; the 10.x packages remain the line for `net10.0`). Released under
+the **MIT License**.
 
 Issues and pull requests are welcome at
 [github.com/Zonit/Zonit.Services.EventMessage](https://github.com/Zonit/Zonit.Services.EventMessage).

@@ -18,19 +18,26 @@
   </ItemGroup>
   <!-- Common Dependencies -->
   <ItemGroup>
-	  <PackageVersion Include="Zonit.Extensions" Version="10.0.0-preview.9" />
-	  <PackageVersion Include="Serilog" Version="4.3.0" />
-	  <PackageVersion Include="Serilog.Extensions.Hosting" Version="9.0.0" />
-	  <PackageVersion Include="Serilog.Sinks.Console" Version="6.1.1" />
-	  <!-- Source Generators -->
-	  <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.3.0" />
-	  <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="3.3.4" />
+	  <PackageVersion Include="Zonit.Extensions" Version="11.0.0-preview.1" />
+	  <PackageVersion Include="Serilog" Version="4.4.2" />
+	  <PackageVersion Include="Serilog.Extensions.Hosting" Version="11.0.1" />
+	  <PackageVersion Include="Serilog.Sinks.Console" Version="6.1.2" />
+	  <!--
+	    Source Generators. This version is a CONSUMER-VISIBLE FLOOR: the generators ship as
+	    analyzers inside the runtime packages, and an analyzer compiled against Roslyn N does not
+	    load in a compiler older than N (CS9057). 5.12.0 is the Roslyn that SDK 11.0.100 ships, and
+	    the 11.x line targets net11.0 only, so every consumer already needs that SDK or newer.
+	  -->
+	  <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+	  <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
   </ItemGroup>
 
+  <!--
+    No DependencyInjection/Logging/Hosting .Abstractions here: they are part of the net11.0 base
+    framework (Microsoft.NETCore.App), so a PackageReference would only be pruned (NU1510). The
+    runtime packages get those types from the framework with no package dependency.
+  -->
   <ItemGroup>
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.2" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.2" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.2" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.2" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
   </ItemGroup>
 </Project>
